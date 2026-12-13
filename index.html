@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="no-cache, no-store, must-revalidate" http-equiv="Cache-Control"/>
+<meta content="no-cache" http-equiv="Pragma"/>
+<meta content="0" http-equiv="Expires"/>
+<title>ICDAR 2027 LRLPR Competition</title>
+<link rel="icon" type="image/x-icon" href="figures/icdar.ico">
+<script>
+  // Set each numeric competition ID when its registration opens.
+  // Enable the dataset form separately when it is ready.
+  const registration = {
+    single: "",
+    multi: "",
+    formOpen: false,
+    formURL: "https://forms.gle/RMpDJeTSqgzd5AYh7"
+  };
+</script>
+<!-- Load Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                colors: {
+                    cyan: '#C95D7B',
+                    'dark-blue': '#43386A'
+                }
+            }
+        }
+    };
+</script>
+<!-- Use Inter font -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<style>
+			body {
+			font-family: 'Inter', sans-serif;
+			background-color: #F8F6FB;
+			}
+			.text-cyan { color: #C95D7B; }
+			.bg-dark-blue { background-color: #43386A; }
+			.text-dark-blue { color: #43386A; }
+			.hover-effect:hover {
+			transform: translateY(-2px);
+			box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+			transition: all 0.3s ease;
+			}
+			.section-title::after {
+			content: '';
+			display: block;
+			width: 60px;
+			height: 3px;
+			background-color: #C95D7B;
+			margin-top: 8px;
+			border-radius: 9999px;
+			}
+			/* Blink highlight effect for Submission Format (3 times) */
+			.highlight-flash {
+			animation: highlight-blink 1.8s ease-in-out 3;
+			}
+			@keyframes highlight-blink {
+			0%, 100% {
+			background-color: transparent;
+			}
+			50% {
+			background-color: #fef3c7; /* soft yellow */
+			}
+			}
+			/* Improve anchor scrolling with fixed header */
+			header[id], section[id] {
+			scroll-margin-top: 5rem;
+			}
+			/* Minimal link glyph, inherits text color */
+			.organizer-name-link::after {
+			content: "";
+			display: inline-block;
+			width: 0.85em;
+			height: 0.85em;
+			margin-left: 0.1rem;
+			vertical-align: -0.09em;
+			/* inherit the link text color */
+			background-color: currentColor;
+			/*mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 13a5 5 0 0 0 7.07 0l2.83-2.83a5 5 0 0 0-7.07-7.07L9.5 7'/%3E%3Cpath d='M14 11a5 5 0 0 0-7.07 0L4.1 13.83a5 5 0 1 0 7.07 7.07L14 17'/%3E%3C/svg%3E");*/
+			mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 13a5 5 0 0 0 7.07 0l2.83-2.83a5 5 0 0 0-7.07-7.07L9.5 7'/%3E%3Cpath d='M14 11a5 5 0 0 0-7.07 0L4.1 13.83a5 5 0 1 0 7.07 7.07L14 17'/%3E%3C/svg%3E");
+			mask-size: contain;
+			mask-repeat: no-repeat;
+			mask-position: center;
+			}
+			#rules-title {
+				scroll-margin-top: 6rem;
+			}
+			#figure-1 {
+				scroll-margin-top: 6rem;
+			}
+			#submission-format {
+				scroll-margin-top: 6rem;
+			}
+			#figure-2 {
+				scroll-margin-top: 6rem;
+			}
+			#figure-3 {
+				scroll-margin-top: 6rem;
+			}
+		</style>
+<!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-SLBDMMQD0N"></script>
+<script>
+			window.dataLayer = window.dataLayer || [];
+			function gtag(){dataLayer.push(arguments);}
+			gtag('js', new Date());
+			
+			gtag('config', 'G-SLBDMMQD0N');
+		</script>
+</head>
+<body class="antialiased text-gray-800">
+<!-- Navigation (fixed / sticky header) -->
+<nav class="bg-dark-blue shadow-lg sticky top-0 z-50 overflow-x-hidden">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex justify-between h-16">
+<div class="flex items-center min-w-0">
+<div class="flex-shrink-0 flex items-center min-w-0">
+<span class="text-xl font-bold text-white tracking-tight truncate">ICDAR 2027 LRLPR</span>
+</div>
+<!-- Desktop menu -->
+<div class="hidden min-[1205px]:ml-6 min-[1205px]:flex min-[1205px]:space-x-8">
+<a class="border-b-2 border-transparent text-white hover:border-cyan inline-flex items-center px-1 pt-1 text-sm font-medium transition duration-150" href="#overview">Overview</a>
+<a class="border-b-2 border-transparent text-white hover:border-cyan inline-flex items-center px-1 pt-1 text-sm font-medium transition duration-150" href="#dataset">Dataset</a>
+<a class="border-b-2 border-transparent text-white hover:border-cyan inline-flex items-center px-1 pt-1 text-sm font-medium transition duration-150" href="#schedule">Schedule</a>
+<a class="border-b-2 border-transparent text-white hover:border-cyan inline-flex items-center px-1 pt-1 text-sm font-medium transition duration-150" href="#get-started">Get Started</a>
+<a class="border-b-2 border-transparent text-white hover:border-cyan inline-flex items-center px-1 pt-1 text-sm font-medium transition duration-150" href="#evaluation">Evaluation</a>
+<a class="border-b-2 border-transparent text-white hover:border-cyan inline-flex items-center px-1 pt-1 text-sm font-medium transition duration-150" href="#faq">FAQ</a>
+<a class="border-b-2 border-transparent text-white hover:border-cyan inline-flex items-center px-1 pt-1 text-sm font-medium transition duration-150" href="#organizers">Organizers</a>
+<a class="border-b-2 border-transparent text-white hover:border-cyan inline-flex items-center px-1 pt-1 text-sm font-medium transition duration-150" href="https://icpr26lrlpr.github.io/" rel="noopener noreferrer" target="_blank">Previous Edition ↗</a>
+<a class="border-b-2 border-transparent text-white hover:border-cyan inline-flex items-center px-1 pt-1 text-sm font-medium transition duration-150" href="#references">References</a>
+</div>
+</div>
+<!-- Mobile hamburger -->
+<div class="flex items-center min-[1205px]:hidden">
+<button aria-controls="mobile-menu" aria-expanded="false" class="inline-flex items-center justify-center p-2 rounded-md text-white hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-cyan" id="mobile-menu-btn" type="button">
+<span class="sr-only">Open main menu</span>
+<svg aria-hidden="true" class="h-6 w-6" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</button>
+</div>
+</div>
+<!-- Mobile menu panel -->
+<div class="min-[1205px]:hidden hidden pb-4" id="mobile-menu">
+<div class="pt-2 space-y-1">
+<a class="mobile-nav-link block rounded-md px-3 py-2 text-base font-medium text-white hover:bg-white/10" href="#overview">Overview</a>
+<a class="mobile-nav-link block rounded-md px-3 py-2 text-base font-medium text-white hover:bg-white/10" href="#dataset">Dataset</a>
+<a class="mobile-nav-link block rounded-md px-3 py-2 text-base font-medium text-white hover:bg-white/10" href="#schedule">Schedule</a>
+<a class="mobile-nav-link block rounded-md px-3 py-2 text-base font-medium text-white hover:bg-white/10" href="#get-started">Get Started</a>
+<a class="mobile-nav-link block rounded-md px-3 py-2 text-base font-medium text-white hover:bg-white/10" href="#evaluation">Evaluation</a>
+<a class="mobile-nav-link block rounded-md px-3 py-2 text-base font-medium text-white hover:bg-white/10" href="#faq">FAQ</a>
+<a class="mobile-nav-link block rounded-md px-3 py-2 text-base font-medium text-white hover:bg-white/10" href="#organizers">Organizers</a>
+<a class="mobile-nav-link block rounded-md px-3 py-2 text-base font-medium text-white hover:bg-white/10" href="https://icpr26lrlpr.github.io/" rel="noopener noreferrer" target="_blank">Previous Edition ↗</a>
+<a class="mobile-nav-link block rounded-md px-3 py-2 text-base font-medium text-white hover:bg-white/10" href="#references">References</a>
+</div>
+</div>
+</div>
+</nav>
+<!-- Hero Section -->
+<header class="bg-white py-12 shadow-inner" id="overview">
+<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+<h1 class="text-4xl sm:text-5xl font-extrabold text-dark-blue mb-4">
+					ICDAR 2027 Competition on Low-Resolution License Plate Recognition
+				</h1>
+<p class="text-lg text-gray-600 max-w-3xl mx-auto">
+					This competition addresses low-resolution license plate recognition under authentic, real-world surveillance conditions, aiming to foster robust solutions for challenging scenarios.
+				</p>
+				<p class="mt-3 text-sm text-gray-500 max-w-3xl mx-auto">
+					This is the second edition of the LRLPR competition, following the inaugural edition held at ICPR 2026.
+				</p>
+<div class="mt-6 mx-auto max-w-3xl rounded-xl bg-purple-50 px-4 py-5">
+<p class="font-bold text-lg text-dark-blue" id="registration-status">Codabench registration opens on December 16, 2026</p>
+<p class="mt-1 text-gray-700 text-sm">Choose the Single-Frame Track, the Multi-Frame Track, or both. Training data will be released on December 22, 2026.</p>
+<div class="mt-4 flex flex-wrap justify-center gap-3" id="track-links">
+<a class="rounded-lg bg-dark-blue px-5 py-2 text-white font-semibold hover:underline" href="#get-started">How to participate</a>
+<a class="rounded-lg border border-dark-blue px-5 py-2 text-dark-blue font-semibold hover:underline" href="#schedule">View schedule</a>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="max-w-7xl mx-auto py-0 px-4 sm:px-6 lg:px-8">
+<!-- Abstract / Description -->
+<section class="mb-12 mt-2">
+<h2 class="section-title text-3xl font-bold text-dark-blue mb-5">The Challenge</h2>
+<div class="text-gray-700">
+<div>
+<p class="mb-4">In surveillance contexts, license plate images are frequently captured at low resolutions or subjected to heavy compression due to storage and bandwidth limitations. Consequently, license plate characters often become distorted, blend into the background, or overlap with neighboring symbols, making automated recognition particularly challenging.</p>
+<p class="mb-4">Recognizing low-resolution license plates remains a challenging and relatively underexplored problem with significant forensic and societal relevance. Despite recent advances, including those demonstrated in the <a class="text-cyan font-semibold hover:underline" href="https://icpr26lrlpr.github.io/" target="_blank">inaugural edition of this competition</a>, recognition accuracy remains substantially limited under such adverse imaging conditions. Improving the robustness of recognition systems could help narrow investigative searches and accelerate law enforcement decision-making. Building on the success of the previous edition, this competition seeks to foster further advances in approaches such as super-resolution, temporal modeling, and robust Optical Character Recognition (OCR), enabling more accurate and reliable license plate recognition from low-quality visual inputs.</p>
+</div>
+</div>
+</section>
+<!-- Dataset Section -->
+<section class="mb-16" id="dataset">
+<h2 class="section-title text-3xl font-bold text-dark-blue mb-6">Competition Dataset</h2>
+<!-- Dataset Illustration: Figure 1 -->
+<div class="mb-2 flex justify-center">
+<figure class="max-w-6xl" id="figure-1">
+<img alt="Illustrative example of low resolution and high resolution license plate images" class="w-full rounded-lg shadow-md" src="figures/figure1.jpg"/>
+<figcaption class="mt-2 mb-3 text-sm text-gray-500 text-justify">
+<b>Figure 1. Examples of training tracklets from the competition dataset.</b> 
+Each row represents a complete training tracklet, consisting of five consecutive low-resolution&nbsp;(LR) images and their five corresponding high-resolution&nbsp;(HR) images of the same license plate. The LR images are shown on the left, while their HR counterparts are shown on the right. <b class="text-red-500">During evaluation, participants must recognize license plates using only LR inputs</b>: five images in the Multi-Frame Track or a single image in the Single-Frame Track. HR images are provided exclusively for training, allowing participants to explore image enhancement and super-resolution techniques to improve recognition accuracy.
+						</figcaption>
+</figure>
+</div>
+<div class="bg-white p-6 rounded-xl shadow-xl">
+<div class="grid md:grid-cols-5 gap-6">
+<!-- Training Data Card -->
+<div class="md:col-span-2 p-6 border border-gray-200 rounded-lg">
+<h3 class="text-2xl font-bold text-cyan mb-4">Training Data (LR + HR Images)</h3>
+<ul class="space-y-4 text-gray-700">
+
+<li class="flex items-start">
+<svg class="w-6 h-6 mr-2 text-dark-blue flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.047A12.003 12.003 0 0012 21a12.003 12.003 0 008.618-3.047z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<div>
+<span class="font-semibold">Per tracklet:</span> 5 Low-Resolution&nbsp;(LR) images and 5 High-Resolution&nbsp;(HR) images (see <a class="hover:underline" href="#figure-1">Figure&nbsp;1</a>).
+<ul class="list-disc ml-5 mt-2 text-gray-600">
+<li>The dataset creation process is illustrated in <a class="hover:underline" href="#figure-2">Figure&nbsp;2</a>.</li>
+</ul>
+</div>
+</li>
+
+<li class="flex items-start">
+<svg class="w-6 h-6 mr-2 text-dark-blue flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<div>
+<span class="font-semibold">Training Set:</span> <b>40,000 tracklets</b>, evenly divided between Scenario&nbsp;A (20,000 tracklets) and Scenario&nbsp;B (20,000 tracklets).
+<ul class="list-disc ml-5 mt-2 text-gray-600">
+<li>Images from both scenarios were captured on the same street with the same camera, facing opposite directions in each scenario;</li>
+<li>All 23,000 tracklets from the <a class="text-cyan font-semibold hover:underline" href="https://github.com/raysonlaroca/lrlpr-26-dataset" target="_blank">LRLPR-26 dataset</a>, released as the final dataset for the <a class="text-cyan font-semibold hover:underline" href="https://icpr26lrlpr.github.io/" target="_blank">previous competition edition</a>, are already included in these 40,000 tracklets;</li>
+<li>Each tracklet includes <b>annotations</b> specifying the license plate text (e.g., ABC1234) and layout (i.e., Brazilian or Mercosur).</li>
+</ul>
+</div>
+</li>
+
+<li class="mt-2">
+<div class="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+<p class="text-sm text-gray-700">
+<b>Access to the training data:</b> see the <a class="text-cyan font-semibold hover:underline" href="#get-started">Get Started</a> section for instructions. The dataset will be available exclusively for <b>non-commercial use</b> to users with institutional email addresses affiliated with <u>educational</u> or <u>research</u> institutions (e.g., domains ending in .edu, .ac, or equivalent).
+</p>
+</div>
+</li>
+
+</ul>
+</div>
+<!-- Test Data Card -->
+<div class="md:col-span-3 p-6 border border-gray-200 rounded-lg">
+<h3 class="text-2xl font-bold text-cyan mb-4">Test Data (Two Competition Tracks)</h3>
+<ul class="space-y-4 text-gray-700">
+<li class="flex items-start">
+<svg class="w-6 h-6 mr-2 text-dark-blue flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.047A12.003 12.003 0 0012 21a12.003 0 008.618-3.047z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<div>
+<span class="font-semibold">Competition Tracks:</span>
+<ul class="list-disc ml-5 mt-2 text-gray-600">
+<li><b>Multi-Frame Track (5 LR):</b> five Low-Resolution&nbsp;(LR) images are provided per test tracklet;</li>
+<li><b>Single-Frame Track (1 LR):</b> only one Low-Resolution&nbsp;(LR) image is provided per test tracklet.</li>
+</ul>
+<p class="mt-2 text-gray-700"><b>Both competition tracks share the same training set but use mutually exclusive sets of test tracklets, with no tracklet appearing in both tracks.</b></p>
+<p class="text-sm italic text-gray-500 mt-2">Note: High-Resolution (HR) images are provided exclusively for training, so participants may explore image enhancement techniques. No HR images are provided in either test track.</p>
+</div>
+</li>
+<li class="flex items-start">
+<svg class="w-6 h-6 mr-2 text-dark-blue flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<div>
+<span class="font-semibold">Public Test Set (to be released on February 15, 2027):</span> 750 distinct tracklets per competition track (1,500 total) for independent public leaderboard rankings.
+										<p class="text-sm italic text-gray-500">Note: The Public Test Set of each competition track is a subset of its corresponding Blind Test Set. Scores are for reference only and do not determine the final ranking.</p>
+</div>
+</li>
+<li class="flex items-start">
+<svg class="w-6 h-6 mr-2 text-dark-blue flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<div>
+<span class="font-semibold">Blind Test Set (to be released on March 15, 2027):</span> 3,000 distinct tracklets per competition track (6,000 total), determining the final ranking of each track.
+									</div>
+</li>
+<li class="flex items-start">
+<svg class="w-6 h-6 mr-2 text-dark-blue flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<div>
+<span class="font-semibold" id="submission-format">Submission Format:</span> The same submission format is used for both competition tracks, but predictions must be submitted separately on the corresponding Codabench competition page using that track's test tracklets. Participants are required to submit a <code><b>.zip</b></code> file containing a single <code><b>.txt</b></code> file where each line contains the prediction for one test tracklet using the following format (detailed instructions will be posted on Codabench for the <span data-track="multi" data-tab="pages-tab">Multi-Frame Track</span> and <span data-track="single" data-tab="pages-tab">Single-Frame Track</span>):
+										<pre class="mt-2 p-3 bg-gray-100 rounded text-sm overflow-x-auto"><code>tracklet_00001,ABC1234,0.9876
+tracklet_00002,DEF5678,0.6789
+tracklet_00003,GHI9012,0.4521
+...</code></pre>
+<p class="text-xs text-gray-500 mt-1">
+											Each line consists of: <code>tracklet_id,plate_text,confidence</code>.
+										</p>
+<ul class="list-disc ml-5 mt-2 text-gray-600">
+<li>Confidence values must be in the range&nbsp;[0,&nbsp;1].</li>
+<li>In the <b>Multi-Frame Track</b>, participants may use any method to aggregate information across the five LR images&nbsp;(e.g., majority voting, confidence-based selection, or temporal modeling).</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<!-- Dataset Illustration: Figure 2 -->
+<div class="mt-8 mb-8 flex justify-center">
+<figure class="max-w-4xl">
+<img alt="Overview of the dataset creation process for license plate images" class="w-full rounded-lg shadow-md" id="figure-2" src="figures/figure2.jpg"/>
+<figcaption class="mt-2 text-sm text-gray-500 text-justify">
+<b>Figure 2. Overview of the dataset creation process.</b> License plates were first detected with YOLO26 and then tracked with BoT-SORT. Low-resolution patches correspond to images captured when the vehicle was farther from the camera, while high-resolution patches were obtained when the vehicle was closer. Each license plate text was subsequently labeled semi-automatically using a state-of-the-art recognition model applied to the high-resolution patches.
+						</figcaption>
+</figure>
+</div>
+<!-- Dataset Illustration: Figure 3 -->
+<div class="mb-8 flex justify-center">
+<figure class="max-w-4xl">
+<img alt="Examples of capture conditions in the competition dataset" class="w-full rounded-lg shadow-md" id="figure-3" src="figures/figure3.jpg"/>
+<figcaption class="mt-2 text-sm text-gray-500 text-justify">
+<b>Figure 3. Examples of capture conditions in the competition dataset.</b> The top and bottom rows correspond to Scenarios A and B, respectively. The images illustrate the diversity of vehicle types and environmental conditions under which the images were captured.
+						</figcaption>
+</figure>
+</div>
+</section>
+<!-- Schedule Section -->
+<section class="mb-16" id="schedule">
+<h2 class="section-title text-3xl font-bold text-dark-blue mb-6">Competition Schedule</h2>
+<div class="grid md:grid-cols-3 gap-6">
+<div class="p-6 border-l-4 border-cyan rounded-lg bg-gray-50 hover-effect">
+<p class="font-medium text-black"><b>Dec 13, 2026</b></p>
+<p class="text-xl font-semibold text-dark-blue">Website Goes Live</p>
+<p class="text-xs text-gray-500">Official competition website becomes available</p>
+</div>
+<div class="p-6 border-l-4 border-cyan rounded-lg bg-gray-50 hover-effect">
+<p class="font-medium text-black"><b>Dec 16, 2026</b></p>
+<p class="text-xl font-semibold text-dark-blue">Registration Opens</p>
+<p class="text-xs text-gray-500">Participants can register for either or both competition tracks</p>
+</div>
+<div class="p-6 border-l-4 border-cyan rounded-lg bg-gray-50 hover-effect">
+<p class="font-medium text-black"><b>Dec 22, 2026</b></p>
+<p class="text-xl font-semibold text-dark-blue">Training Set Release</p>
+<p class="text-xs text-gray-500">Competition starts</p>
+</div>
+<div class="p-6 border-l-4 border-cyan rounded-lg bg-gray-50 hover-effect">
+<p class="font-medium text-black"><b>Feb 15, 2027</b></p>
+<p class="text-xl font-semibold text-dark-blue">Public Test Set Release</p>
+<p class="text-xs text-gray-500">Used for the public leaderboards of both tracks</p>
+</div>
+<div class="p-6 border-l-4 border-cyan rounded-lg bg-gray-50 hover-effect">
+<p class="font-medium text-red-500"><b>Mar 1, 2027</b></p>
+<p class="text-xl font-semibold text-dark-blue">Registration Closes</p>
+<p class="text-xs text-gray-500">Final deadline for new registrations and team updates</p>
+</div>
+<div class="p-6 border-l-4 border-cyan rounded-lg bg-gray-50 hover-effect">
+<p class="font-medium text-black"><b>Mar 15, 2027</b></p>
+<p class="text-xl font-semibold text-dark-blue">Blind Test Set Release</p>
+<p class="text-xs text-gray-500">Official test data used for final ranking</p>
+</div>
+<div class="p-6 border-l-4 border-cyan rounded-lg bg-gray-50 hover-effect">
+<p class="font-medium text-red-500"><b>Mar 20, 2027</b></p>
+<p class="text-xl font-semibold text-dark-blue">Submission Deadline</p>
+<p class="text-xs text-gray-500">Competition ends</p>
+</div>
+<div class="p-6 border-l-4 border-cyan rounded-lg bg-gray-50 hover-effect">
+<p class="font-medium text-black"><b>Mar 27, 2027</b></p>
+<p class="text-xl font-semibold text-dark-blue">Winners Notified</p>
+<p class="text-xs text-gray-500">Top-ranked teams notified after compliance validation</p>
+</div>
+<div class="p-6 border-l-4 border-cyan rounded-lg bg-gray-50 hover-effect">
+<p class="font-medium text-black"><b>Apr 3, 2027</b></p>
+<p class="text-xl font-semibold text-dark-blue">Method Descriptions Due</p>
+<p class="text-xs text-gray-500">Deadline for invited teams to submit method descriptions for the competition summary paper</p>
+</div>
+<div class="md:col-span-3 p-4 mt-2 bg-yellow-50 border border-yellow-300 rounded-lg">
+<p class="text-dark-blue font-semibold">ICDAR 2027 presentation:</p>
+<p class="text-gray-700">The competition summary paper is expected to be presented at <a class="text-cyan font-semibold hover:underline" href="https://icdar2027.org/" target="_blank">ICDAR 2027</a>, taking place from <b>August 18 to 22, 2027</b>, and subsequently published in the conference proceedings, provided all applicable requirements are met.</p>
+</div>
+</div>
+</section>
+<!-- Get Started -->
+<section class="mb-16" id="get-started">
+<h2 class="section-title text-3xl font-bold text-dark-blue mb-6">Get Started</h2>
+<div class="bg-white p-8 rounded-xl shadow-xl space-y-6">
+<!-- Step-by-step -->
+<div class="p-6 border border-gray-200 rounded-lg">
+<h3 class="text-2xl font-bold text-cyan mb-4">Step by step</h3>
+<ol class="space-y-4 text-gray-700 list-decimal ml-5">
+<li>
+<span class="font-semibold">Read the rules:</span> please review the <a class="text-cyan font-semibold hover:underline" href="#rules-title">Rules</a> section below to ensure your participation and submissions comply with all requirements;
+							</li>
+<li>
+<span class="font-semibold">Register on Codabench.</span> <span data-registration-note>Registration opens on December 16, 2026. Links for both tracks will appear here.</span> Register separately for each track you wish to enter (<span data-track="single">Single-Frame Track</span> or <span data-track="multi">Multi-Frame Track</span>).
+</li>
+<li>
+<span class="font-semibold">Request training data by March 1, 2027.</span> Download and sign the <a href="./license-agreement.pdf" class="text-cyan font-semibold hover:underline" target="_blank">license agreement</a>. <span id="request-form">The dataset request form will be linked here soon.</span> Use a Gmail account to submit the signed agreement and enter your <b>institutional email address</b> in the designated field. Access is restricted to <b>non-commercial use</b> by members of educational or research institutions. Starting December 22, 2026, eligible participants who have submitted the form and registered for at least one track will receive a download link by email. Check your spam folder if it has not arrived after a few days.
+</li>
+<li>
+<span class="font-semibold">Develop your method:</span> participants may compete in either or both competition tracks. High-resolution images are available only in the training set, so participants may explore image enhancement techniques;
+							</li>
+<li>
+<span class="font-semibold">Submit your predictions:</span>
+								run your model locally on the public or blind test set of the corresponding competition track and generate a <code><b>.txt</b></code> file (e.g., <code>predictions.txt</code>) that strictly follows the required <a class="text-cyan font-semibold hover:underline" href="#submission-format">format</a>. Compress this file into a <code><b>.zip</b></code> archive (e.g., <code>submission.zip</code>) and upload it through the <b>My Submissions</b> tab on the corresponding Codabench competition page (<span data-track="multi" data-tab="participate-tab">Multi-Frame Track</span> and <span data-track="single" data-tab="participate-tab">Single-Frame Track</span>). Before submitting, please carefully review the Submission Guidelines tab for that track.
+							</li>
+</ol>
+</div>
+<!-- Rules -->
+<div class="p-6 border border-gray-200 rounded-lg">
+<h3 class="text-2xl font-bold text-cyan mb-4" id="rules-title">
+							Rules
+						</h3>
+<ul class="space-y-4 text-gray-700 list-disc ml-5">
+<li>
+<span class="font-semibold">Research use and results authorization:</span>
+								the provided dataset is intended solely for <u>research purposes</u>. By participating in the competition and submitting results, you grant the organizers permission to analyze the submissions and to use the results in aggregate form for reports, publications, and presentations related to the challenge;
+							</li>
+<li>
+<span class="font-semibold">Team composition:</span>
+								each participating team may consist of up to <u>five participants</u>;
+									<ul class="text-gray-700 list-disc ml-5">
+<li>
+											A participant may be a member of <u>only one team</u> throughout the competition. Participants from the same research group are not allowed to register multiple teams. The organizers reserve the right to limit the number of accepted submissions per affiliation and to determine which submissions (from the same affiliation) will be considered for ranking and&nbsp;awards;
+										</li>
+<li>
+											The primary affiliation of the team must match the information provided in the registration form. For top-ranked teams, the organizers reserve the right to remove or anonymize industry names from the team name, due to dataset restrictions related to non-commercial use.
+										</li>
+</ul>
+</li>
+<li>
+	<span class="font-semibold">Use of external data:</span>
+	external training data is <u>permitted</u>, but its source and usage must be clearly documented by top-ranked teams. Teams that rely on external data will be required to report results obtained using only the provided training dataset;
+	<ul class="text-gray-700 list-disc ml-5">
+		<li>
+			The dataset released for the <a class="text-cyan font-semibold hover:underline" href="https://icpr26lrlpr.github.io/" target="_blank">previous edition of the competition</a>, including the UFPR-SR-Plates dataset contained therein, <b>is already included as a subset of the training data provided in this edition</b> and therefore does not constitute additional external data;
+		</li>
+		<li>
+			For teams seeking additional training data beyond the competition split, the well-known
+			<a class="text-cyan font-semibold hover:underline" href="https://github.com/raysonlaroca/ufpr-alpr-dataset" target="_blank">UFPR-ALPR</a>
+			and
+			<a class="text-cyan font-semibold hover:underline" href="https://github.com/raysonlaroca/rodosol-alpr-dataset" target="_blank">RodoSol-ALPR</a>
+			datasets are publicly available for research purposes (access to these datasets is granted upon request and subject to their respective usage terms).
+			We remark that despite their broad adoption in the ALPR literature, both datasets predominantly contain high-resolution license plates and therefore do not reflect the low-resolution conditions addressed by this competition.
+		</li>
+	</ul>
+</li>
+<li>
+<span class="font-semibold">No manual labeling:</span> manual inspection or annotation of the test sets is <u>strictly prohibited</u>. All predictions must be generated exclusively by automated methods, without manual intervention, manual correction, or human-assisted post-processing. Top-ranked teams may be required to submit their code to the organizers or make it publicly available. This may include a complete and fully reproducible training and inference pipeline, used solely to verify that the reported results were obtained algorithmically and without any use of test data during&nbsp;training;
+							</li>
+<li>
+    <span class="font-semibold">Disqualification:</span>
+    any form of cheating or violation of the competition rules, including registering with false or misleading information, participating in more than one team, unfairly exploiting the official competition platform, or submitting results that do not reflect the original work of the registered team (e.g., plagiarism or reuse of others’ results without proper attribution), will result in <u>immediate&nbsp;disqualification</u>;
+</li>
+<li>
+<span class="font-semibold">Evaluation protocol and annotations:</span>
+								all results are computed using the ground-truth annotations frozen at the official end of the blind test phase. These annotations serve as the reference for the final evaluation of all teams. Although occasional residual labeling errors may exist, isolated cases are not expected to materially affect the overall results or final ranking and therefore will not, by themselves, justify reevaluation. Any decision regarding the final results remains at the discretion of the organizers.
+							</li>
+</ul>
+</div>
+</div>
+</section>
+<!-- Evaluation Section -->
+<section class="mb-16" id="evaluation">
+<h2 class="section-title text-3xl font-bold text-dark-blue mb-6">Evaluation Criteria</h2>
+<div class="bg-white p-6 rounded-xl shadow-xl">
+<div class="grid md:grid-cols-2 gap-4">
+<div class="p-4 border-2 border-gray-300 rounded-lg bg-red-50">
+<h3 class="text-xl font-bold text-dark-blue mb-3">
+								📊 Primary Metric: Recognition Rate (Exact Match)
+							</h3>
+<p class="text-gray-700">
+								The official ranking of each competition track is based on the <b>Recognition Rate</b> computed over its corresponding <b>Blind Test Set</b>.
+							</p>
+<h4 class="text-lg font-semibold text-dark-blue mt-4 mb-2">How Recognition Rate is Computed</h4>
+<div class="bg-red-100 p-4 rounded-lg border border-red-200 shadow-sm">
+<div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-center">
+<div class="text-sm font-mono text-red-900">
+<span class="font-bold">Recognition Rate</span> =
+								</div>
+<div class="inline-block font-mono text-sm text-red-900 leading-tight text-center">
+<div>Number of Correct Tracklets</div>
+<div class="border-t border-red-300 my-1"></div>
+<div>Total Tracklets in the Test Set</div>
+</div>
+</div>
+</div>
+<h4 class="text-lg font-semibold text-dark-blue mt-4 mb-2">Criteria for a Correct Prediction</h4>
+<ul class="list-disc ml-5 mt-2 text-gray-700">
+<li>A tracklet is considered <b>correct</b> only when <b>all predicted characters</b> match the ground truth exactly (case-insensitive comparison);</li>
+<li>If any character differs, the tracklet is <b>not counted</b> as correct.</li>
+</ul>
+</div>
+<div class="p-4 border-2 border-yellow-200 rounded-lg bg-yellow-50">
+<h3 class="text-xl font-bold text-dark-blue mb-3">
+								⚖️ Tie-Breaker: Confidence Gap
+							</h3>
+<p class="text-gray-700">
+								If two or more teams achieve the <b>same Recognition Rate</b>, the tie will be broken using a metric called <b>Confidence Gap</b>.
+							</p>
+<h4 class="text-lg font-semibold text-dark-blue mt-4 mb-2">
+								How Confidence Gap is Computed
+							</h4>
+<div class="bg-yellow-100 p-4 rounded-lg mb-4 border border-yellow-200 shadow-sm">
+<div class="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 font-mono text-sm text-yellow-900 text-center">
+<span class="font-bold">Confidence Gap</span>
+<span>=</span>
+<span>Mean Confidence of Correct Predictions</span>
+<span class="font-bold">−</span>
+<span>Mean Confidence of Incorrect Predictions</span>
+</div>
+</div>
+<!-- <p class="text-gray-700">
+    Confidence values must be within [0, 1].
+Values outside this range will be clipped to the nearest valid boundary (0 or 1) before evaluation.
+</p>
+<p class="text-gray-700">
+    Confidence values must be within [0, 1].
+Values outside this range will be clipped to the nearest valid boundary (0 or 1) before evaluation.
+</p>
+<h4 class="text-lg font-semibold text-dark-blue mt-4 mb-2">
+								Ranking Rule
+							</h4> -->
+<ul class="list-disc ml-5 text-gray-600">
+<li>Confidence values must be within&nbsp;[0,&nbsp;1].
+Values outside this range will be clipped to the nearest boundary&nbsp;(0&nbsp;or&nbsp;1) before evaluation.</li>
+<li>If there are no correct or incorrect predictions, the corresponding mean confidence is set to zero.</li>
+</ul>
+</div>
+</div>
+<!-- Competition Platform -->
+<div class="mt-4 p-4 bg-gray-200 rounded-lg border-2 border-gray-300">
+<h4 class="text-xl font-bold text-dark-blue mb-4 flex items-center">
+<!-- Platform Icon -->
+<svg class="w-7 h-7 mr-2 text-cyan flex-shrink-0" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M9.75 17h4.5m-9 4.5h13.5M3 3h18v12H3z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+							Competition Platform
+						</h4>
+<ul class="list-disc ml-5 mt-2 text-gray-700">
+<li class="mb-1">Codabench will host separate leaderboards for the <span data-track="multi" data-tab="results-tab">Multi-Frame Track</span> and <span data-track="single" data-tab="results-tab">Single-Frame Track</span>;</li>
+<li class="mb-1">
+								For details on the required submission file, please see <a class="text-cyan font-semibold hover:underline" href="#submission-format"> Submission Format</a>;
+							</li>
+<li class="mt-1">
+								For the <b>public test set</b>, teams are subject to the following submission limits:
+<ul class="list-disc ml-5 text-gray-700">
+<li>5 submissions per day;</li>
+<li>25 total submissions.</li>
+</ul>
+</li>
+<li class="mt-1">
+								For the <b>blind test set</b>, teams are subject to the following submission limits:
+								<ul class="list-disc ml-5 text-gray-700">
+<li>3 submissions per day;</li>
+<li>3 total submissions.</li>
+</ul>
+</li>
+<li class="mt-1">
+	Submission limits apply independently to each competition track (Single-Frame and Multi-Frame).
+</li>
+</ul>
+<p class="text-gray-700 mt-2">
+<b>Important:</b>
+</p>
+<ul class="list-disc ml-10 text-gray-700">
+<li class="mb-1 mt-1">Rankings are based on the submission with the <b>highest score</b> (not necessarily the most recent one);</li>
+<li class="mb-1">Final results are computed using the ground-truth annotations frozen on the last day of the blind test phase. Although occasional annotation inaccuracies may exist, isolated cases will not materially affect the official results reported by the competition.</li>
+</ul>
+<p class="text-sm text-gray-700 mt-4">
+<b>Reminder:</b> please review the
+							<a class="text-cyan font-semibold hover:underline" href="#rules-title">Rules</a>
+							before participating.
+						</p>
+</div>
+<!-- Recognition & Publication -->
+<div class="mt-4 p-4 bg-green-100 rounded-lg border-2 border-green-300">
+    <h4 class="text-xl font-bold text-dark-blue mb-3 flex items-center">
+        🏆 Recognition &amp; Publication
+    </h4>
+    <ul class="list-disc ml-5 mt-2 text-gray-700">
+        <li class="mb-1">
+            <b>All teams</b> achieving at least 10% recognition rate on the Blind Test Set of either competition track will receive a <b>certificate of participation</b> from the competition organizers;
+        </li>
+        <li class="mb-1">
+            The <b>top 5</b> teams in each track will receive <b>certificates of achievement</b> from the competition organizers;
+        </li>
+        <li>
+            The <b>top 5</b> teams in each track will be invited to <b>contribute to the competition summary paper</b>, intended for publication in the ICDAR 2027 proceedings, subject to conference publication policies and peer review. The inclusion of each team's method description and its members as co-authors will depend on the quality and completeness of the submitted technical report (following the announcement of the winners).
+            <ul class="mt-1 list-disc ml-5 text-gray-700">
+				<li>Additional teams may be invited based on factors such as overlap among top-ranked teams across tracks, how closely their results compare to those of the top 5 teams, and the total number of participating teams.</li>
+            </ul>
+        </li>
+    </ul>
+</div>
+</section>
+<!-- FAQ Section -->
+<section class="mb-16" id="faq">
+<h2 class="section-title text-3xl font-bold text-dark-blue mb-6">FAQ (Summary)</h2>
+<div class="bg-white p-6 rounded-xl shadow-md space-y-6">
+<div class="border-l-4 border-cyan pl-4">
+<p class="font-semibold text-dark-blue">Q: How large can a team be?</p>
+<p class="text-sm text-gray-700 mt-2">A: Each team may have up to <b>five</b> participants.</p>
+</div>
+<div class="border-l-4 border-cyan pl-4">
+<p class="font-semibold text-dark-blue">Q: We would like to participate. What do we need to do?</p>
+<p class="text-sm text-gray-700 mt-2">A: <span data-registration-note>Registration opens on December 16, 2026.</span> Register on Codabench for each track you wish to enter and submit the signed license agreement through the dataset request form. Have your contact details, institutional affiliation, team members’ names and Codabench username ready. See <a href="#get-started" class="text-cyan font-semibold hover:underline">Get Started</a> for links and instructions.</p>
+</div>
+<div class="border-l-4 border-cyan pl-4">
+<p class="font-semibold text-dark-blue">Q: What are the requirements to download the dataset?</p>
+<p class="text-sm text-gray-700 mt-2">A: Dataset access is granted after submitting the <a href="./license-agreement.pdf" class="text-cyan font-semibold hover:underline" target="_blank">license agreement</a> as described in the <a href="#request-form" class="text-cyan font-semibold hover:underline">dataset request form section</a> <b>and</b> registering on Codabench for at least one competition track (<span data-track="multi" data-tab="participate-tab">Multi-Frame Track</span> or <span data-track="single" data-tab="participate-tab">Single-Frame Track</span>). Registration must use an <b>institutional email address from an educational or research organization</b>, such as domains ending in .edu, .ac or similar.</p>
+</div>
+<div class="border-l-4 border-cyan pl-4">
+<p class="font-semibold text-dark-blue">Q: How will the submissions be evaluated?</p>
+<p class="text-sm text-gray-700 mt-2">
+							A: Submissions for each competition track will be evaluated on its corresponding <b>Blind Test Set</b> using the <b><a class="text-cyan font-semibold hover:underline" href="#evaluation">Recognition Rate</a></b>, which measures the proportion of tracklets whose predicted license plate text exactly matches the ground truth. Additional details, including the tie-breaking procedure based on Confidence Gap, are described in the
+							<a class="text-cyan font-semibold hover:underline" href="#evaluation">Evaluation Criteria</a> section.
+						</p>
+</div>
+<div class="border-l-4 border-cyan pl-4">
+<p class="font-semibold text-dark-blue">Q: What are the prizes?</p>
+<p class="text-sm text-gray-700 mt-2">A: The top five teams in each track will receive <b>certificates of achievement</b> from the organizers. The top five teams in each track will be invited to contribute to the <b>competition summary paper</b>, intended for publication in the ICDAR 2027 proceedings, subject to conference publication policies and peer review.  Additional teams may also be invited depending on the overlap among top-ranked teams across tracks, the final rankings, and overall participation.</p>
+</div>
+<div class="border-l-4 border-cyan pl-4">
+<p class="font-semibold text-dark-blue">Q: Can we use external datasets to train our models?</p>
+<p class="text-sm text-gray-700 mt-2">A: <b>Yes</b>. The use of additional training data is allowed, but its source and usage must be clearly documented. Top-ranked teams that use external data will also be required to submit results obtained using only the provided training dataset.</p>
+</div>
+<div class="border-l-4 border-cyan pl-4">
+<p class="font-semibold text-dark-blue">Q: Can the test sets be used in any way during training?</p>
+<p class="text-sm text-gray-700 mt-2"> A: <b>No</b>. Manual annotation or any use of test data for training is <u>strictly prohibited</u>. To verify that results were obtained through a fully algorithmic process and without using test data for training, top-ranked teams may be asked to submit their code to the organizers or make it publicly available. </p>
+</div>
+<div class="border-l-4 border-cyan pl-4">
+<p class="font-semibold text-dark-blue">Q: Will we need to submit our code?</p>
+<p class="text-sm text-gray-700 mt-2">
+							A: If deemed necessary, the organizers may require top-ranked teams to submit their code, including a complete and reproducible training pipeline, either privately to the organizers or through public release. This requirement serves solely to verify that the results were obtained algorithmically and that no test data were used for&nbsp;training.
+						</p>
+</div>
+<div class="border-l-4 border-cyan pl-4">
+<p class="font-semibold text-dark-blue">Q: How can we contact the organizers?</p>
+<p class="text-sm text-gray-700 mt-2">A: For any questions about the competition, please contact us at <a href="mailto:icdar27lrlpr@gmail.com" class="text-cyan font-semibold hover:underline">icdar27lrlpr@gmail.com</a></p>
+</div>
+</div>
+</section>
+<!-- Organizers Section -->
+<section class="mb-10" id="organizers">
+<h2 class="section-title text-3xl font-bold text-dark-blue mb-6">Organizing Committee</h2>
+<div class="grid md:grid-cols-3 gap-8">
+<!-- Rayson -->
+<div class="bg-white p-6 rounded-xl shadow-lg border-t-4 border-cyan hover-effect flex flex-col items-center text-center">
+<img alt="Photo of Rayson Laroca" class="w-32 h-32 object-cover rounded-full mb-4 border-4 border-dark-blue/20" src="figures/rayson.jpg"/>
+<h3 class="text-xl font-bold text-dark-blue">
+<a class="organizer-name-link hover:text-cyan" href="https://raysonlaroca.github.io/" target="_blank">
+							Rayson Laroca
+							</a>
+</h3>
+<p class="text-cyan mb-3">Associate Professor, PUCPR, Brazil</p>
+<p class="text-sm text-gray-600 mb-2 flex-grow">
+							Professor at the Pontifical Catholic University of Paraná&nbsp;(PUCPR), Brazil. Actively engaged in automatic license plate recognition research since 2018. He has developed widely adopted benchmarks in the field, including UFPR-ALPR and RodoSol-ALPR, which have become reference datasets for the research community. His conference and journal publications have helped shape the current state of the art in the&nbsp;field.
+						</p>
+</div>
+<!-- Valfride -->
+<div class="bg-white p-6 rounded-xl shadow-lg border-t-4 border-cyan hover-effect flex flex-col items-center text-center">
+<img alt="Photo of Valfride Nascimento" class="w-32 h-32 object-cover rounded-full mb-4 border-4 border-dark-blue/20" src="figures/valfride.jpg"/>
+<h3 class="text-xl font-bold text-dark-blue">
+<a class="organizer-name-link hover:text-cyan" href="https://www.inf.ufpr.br/vwnascimento/" target="_blank">
+							Valfride Nascimento
+							</a>
+</h3>
+<p class="text-cyan mb-3">PhD Candidate, UFPR, Brazil</p>
+<p class="text-sm text-gray-600 mb-2 flex-grow">
+							PhD candidate at the Federal University of Paraná&nbsp;(UFPR), Brazil, where his research focuses on license plate super-resolution. His proposed methods have demonstrated superior performance compared to general-purpose and domain-specific approaches, bridging the gap to real-world forensic&nbsp;scenarios.
+						</p>
+</div>
+<!-- David -->
+<div class="bg-white p-6 rounded-xl shadow-lg border-t-4 border-cyan hover-effect flex flex-col items-center text-center">
+<img alt="Photo of David Menotti" class="w-32 h-32 object-cover rounded-full mb-4 border-4 border-dark-blue/20" src="figures/david.jpg"/>
+<h3 class="text-xl font-bold text-dark-blue">
+<a class="organizer-name-link hover:text-cyan" href="https://web.inf.ufpr.br/menotti/" target="_blank">
+							David Menotti
+							</a>
+</h3>
+<p class="text-cyan mb-3">Full Professor, UFPR, Brazil</p>
+<p class="text-sm text-gray-600 mb-2 flex-grow">
+							Full Professor at the Federal University of Paraná&nbsp;(UFPR), Brazil. Actively engaged in automatic license plate recognition research since 2010. Extensive experience in computer vision, especially in surveillance applications. Achieved top-ranked results in several international challenges and consistently listed by Elsevier among the world's top two percent most influential&nbsp;researchers.
+						</p>
+</div>
+</div>
+<!-- university logos -->
+<div class="flex items-center justify-center gap-12 mt-10">
+<a class="hover:opacity-80 transition" href="https://www.ufpr.br" target="_blank">
+<img alt="UFPR logo" class="h-[8rem]" src="figures/ufpr.svg"/>
+</a>
+<a class="hover:opacity-80 transition" href="https://www.pucpr.br" target="_blank">
+<img alt="PUCPR logo" class="h-[9.65rem]" src="figures/pucpr.svg"/>
+</a>
+</div>
+</section>
+<!-- References Section -->
+<section class="mb-16" id="references">
+<h2 class="section-title text-3xl font-bold text-dark-blue mb-6">Selected References</h2>
+<div class="space-y-4 text-sm text-gray-700 bg-white p-6 rounded-xl shadow-md">
+<p id="laroca2026competition">• R. Laroca, V. Nascimento, D. Kim, S. Chung, S. Bae, U. Seo, S. Oh, C. M. Phung, M. G. Vo, X. Ye, Y. Du, Y. Su, Z. Chen, S. Heo, H. Lee, K. Na, K. V. Vu Nguyen, S. T. Pham, D. N. N. Phung, T. P. Le, V. N. Vo Tran, D. Menotti, <i>"ICPR 2026 Competition on Low-Resolution License Plate Recognition,"</i> in International Conference on Pattern Recognition (ICPR), pp. 256-275, Aug 2026;</p>
+<p>• H. Gong, Z. Zhang, Y. Feng, A. Nguyen, H. Liu, <i>"LP-Diff: Towards Improved Restoration of Real-World Degraded License Plate,"</i> IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), pp. 17831-17840, 2025;</p>
+<p id="nascimento2025toward">• V. Nascimento, G. E. Lima, R. O. Ribeiro, W. R. Schwartz, R. Laroca, D. Menotti, <i>"Toward Advancing License Plate Super-Resolution in Real-World Scenarios: A Dataset and Benchmark,"</i> Journal of the Brazilian Computer Society, vol. 31, no. 1, pp. 435-449, 2025;</p>
+<p>• R. Laroca, V. Estevam, G. J. P. Moreira, R. Minetto, D. Menotti, <i>"Advancing Multinational License Plate Recognition Through Synthetic and Real Data Fusion: A Comprehensive Evaluation,"</i> IET Intelligent Transport Systems, vol. 19, no. 1, p. e70086, 2025;</p>
+<p>• K. Na, J. Oh, Y. Cho, B. Kim, S. Cho, J. Choi, I. Kim, <i>"MF-LPR2: Multi-frame License Plate Image Restoration and Recognition Using Optical Flow,"</i> Computer Vision and Image Understanding, vol. 256, p. 104361, 2025;</p>
+<p>• V. Nascimento, R. Laroca, R. O. Ribeiro, W. R. Schwartz, D. Menotti, <i>"Enhancing License Plate Super-Resolution: A Layout-Aware and Character-Driven Approach,"</i> in Conference on Graphics, Patterns and Images (SIBGRAPI), pp. 1-6, Sept 2024.</p>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-dark-blue py-4">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-gray-300 text-sm">
+<p>ICDAR 2027 Competition on Low-Resolution License Plate Recognition (LRLPR)</p>
+<p class="mt-2">Contact: <a href="mailto:icdar27lrlpr@gmail.com" class="text-cyan font-semibold hover:underline">icdar27lrlpr@gmail.com</a></p>
+</div>
+</footer>
+<script>
+(() => {
+  const links = document.getElementById("track-links");
+  const active = ["single", "multi"].filter(key => /^\d+$/.test(registration[key]));
+  function externalLink(url, label, button = false) {
+    const a = document.createElement("a");
+    a.href = url;
+    a.textContent = label;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    a.className = button ? "rounded-lg bg-dark-blue px-5 py-2 text-white font-semibold hover:underline" : "text-cyan font-semibold hover:underline";
+    return a;
+  }
+  if (active.length) {
+    const status = active.length === 2 ? "Codabench registration is open" :
+      "Registration is open for the " + (active[0] === "single" ? "Single" : "Multi") + "-Frame Track only";
+    document.getElementById("registration-status").textContent = status;
+    document.querySelectorAll("[data-registration-note]").forEach(el => el.textContent = status + ".");
+    links.replaceChildren();
+    for (const key of active) {
+      const base = "https://www.codabench.org/competitions/" + registration[key] + "/#/";
+      const label = key === "single" ? "Single-Frame Track" : "Multi-Frame Track";
+      links.append(externalLink(base + "participate-tab", label + " on Codabench", true));
+      document.querySelectorAll('[data-track="' + key + '"]').forEach(el => {
+        el.replaceWith(externalLink(base + (el.dataset.tab || "participate-tab"), el.textContent));
+      });
+    }
+  }
+  if (registration.formOpen) {
+    document.getElementById("request-form").replaceChildren(
+      externalLink(registration.formURL, "Complete the ICDAR27-LRLPR Dataset Request Form"), ".");
+  }
+})();
+</script>
+<!-- Highlight and smooth scroll script -->
+<script>
+			function flashHighlight(id) {
+			  const el = document.getElementById(id);
+			  if (!el) return;
+			
+			  el.scrollIntoView({ behavior: "smooth", block: "center" });
+			
+			  el.classList.remove("highlight-flash");
+			  void el.offsetWidth; // force reflow to restart animation
+			  el.classList.add("highlight-flash");
+			}
+			
+			document.addEventListener("DOMContentLoaded", () => {
+			  // Submission format, rules, reference and figure links
+			  document.querySelectorAll(
+				"a[href='#submission-format'], a[href='#rules-title'], " +
+				"a[href='#nascimento2025toward'], a[href='#laroca2026competition'], " +
+				"a[href='#figure-1'], a[href='#figure-2'], a[href='#figure-3']"
+			  ).forEach((a) => {
+				a.addEventListener("click", (e) => {
+				  e.preventDefault();
+				  flashHighlight(a.getAttribute("href").slice(1));
+				});
+			  });
+			
+			  // Mobile menu toggle
+			  const btn = document.getElementById("mobile-menu-btn");
+			  const menu = document.getElementById("mobile-menu");
+			
+			  if (btn && menu) {
+				btn.addEventListener("click", () => {
+				  const isHidden = menu.classList.contains("hidden");
+				  menu.classList.toggle("hidden");
+				  btn.setAttribute("aria-expanded", isHidden ? "true" : "false");
+				});
+			
+				menu.querySelectorAll(".mobile-nav-link").forEach((a) => {
+				  a.addEventListener("click", () => {
+					menu.classList.add("hidden");
+					btn.setAttribute("aria-expanded", "false");
+				  });
+				});
+			  }
+			});
+		</script>
+</body>
+</html>
