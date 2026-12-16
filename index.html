@@ -210,10 +210,10 @@ Each row represents a complete training tracklet, consisting of five consecutive
 						</figcaption>
 </figure>
 </div>
-<div class="bg-white p-6 rounded-xl shadow-xl">
-<div class="grid md:grid-cols-5 gap-6">
+<div class="bg-white p-3 sm:p-6 rounded-xl shadow-xl">
+<div class="grid grid-cols-1 md:grid-cols-5 gap-4 sm:gap-6">
 <!-- Training Data Card -->
-<div class="md:col-span-2 p-6 border border-gray-200 rounded-lg">
+<div class="md:col-span-2 min-w-0 p-3 sm:p-6 border border-gray-200 rounded-lg">
 <h3 class="text-2xl font-bold text-cyan mb-4">Training Data (LR + HR Images)</h3>
 <ul class="space-y-4 text-gray-700">
 
@@ -221,7 +221,7 @@ Each row represents a complete training tracklet, consisting of five consecutive
 <svg class="w-6 h-6 mr-2 text-dark-blue flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
 <path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.047A12.003 12.003 0 0012 21a12.003 12.003 0 008.618-3.047z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
 </svg>
-<div>
+<div class="min-w-0 flex-1 break-words">
 <span class="font-semibold">Per tracklet:</span> 5 Low-Resolution&nbsp;(LR) images and 5 High-Resolution&nbsp;(HR) images (see <a class="hover:underline" href="#figure-1">Figure&nbsp;1</a>).
 <ul class="list-disc ml-5 mt-2 text-gray-600">
 <li>The dataset creation process is illustrated in <a class="hover:underline" href="#figure-2">Figure&nbsp;2</a>.</li>
@@ -233,7 +233,7 @@ Each row represents a complete training tracklet, consisting of five consecutive
 <svg class="w-6 h-6 mr-2 text-dark-blue flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
 <path d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
 </svg>
-<div>
+<div class="min-w-0 flex-1 break-words">
 <span class="font-semibold">Training Set:</span> <b>40,000 tracklets</b>, evenly divided between Scenario&nbsp;A (20,000 tracklets) and Scenario&nbsp;B (20,000 tracklets).
 <ul class="list-disc ml-5 mt-2 text-gray-600">
 <li>Images from both scenarios were captured on the same street with the same camera, facing opposite directions in each scenario;</li>
@@ -254,14 +254,14 @@ Each row represents a complete training tracklet, consisting of five consecutive
 </ul>
 </div>
 <!-- Test Data Card -->
-<div class="md:col-span-3 p-6 border border-gray-200 rounded-lg">
+<div class="md:col-span-3 min-w-0 p-3 sm:p-6 border border-gray-200 rounded-lg">
 <h3 class="text-2xl font-bold text-cyan mb-4">Test Data (Two Competition Tracks)</h3>
 <ul class="space-y-4 text-gray-700">
 <li class="flex items-start">
 <svg class="w-6 h-6 mr-2 text-dark-blue flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
 <path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.047A12.003 12.003 0 0012 21a12.003 0 008.618-3.047z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
 </svg>
-<div>
+<div class="min-w-0 flex-1 break-words">
 <span class="font-semibold">Competition Tracks:</span>
 <ul class="list-disc ml-5 mt-2 text-gray-600">
 <li><b>Multi-Frame Track (5 LR):</b> five Low-Resolution&nbsp;(LR) images are provided per test tracklet;</li>
@@ -275,7 +275,7 @@ Each row represents a complete training tracklet, consisting of five consecutive
 <svg class="w-6 h-6 mr-2 text-dark-blue flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
 <path d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
 </svg>
-<div>
+<div class="min-w-0 flex-1 break-words">
 <span class="font-semibold">Public Test Set (to be released on February 15, 2027):</span> 750 distinct tracklets per competition track (1,500 total) for independent public leaderboard rankings.
 										<p class="text-sm italic text-gray-500">Note: The Public Test Set of each competition track is a subset of its corresponding Blind Test Set. Scores are for reference only and do not determine the final ranking.</p>
 </div>
@@ -284,7 +284,7 @@ Each row represents a complete training tracklet, consisting of five consecutive
 <svg class="w-6 h-6 mr-2 text-dark-blue flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
 <path d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
 </svg>
-<div>
+<div class="min-w-0 flex-1 break-words">
 <span class="font-semibold">Blind Test Set (to be released on March 15, 2027):</span> 3,000 distinct tracklets per competition track (6,000 total), determining the final ranking of each track.
 									</div>
 </li>
@@ -292,14 +292,14 @@ Each row represents a complete training tracklet, consisting of five consecutive
 <svg class="w-6 h-6 mr-2 text-dark-blue flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
 <path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
 </svg>
-<div>
+<div class="min-w-0 flex-1 break-words">
 <span class="font-semibold" id="submission-format">Submission Format:</span> The same submission format is used for both competition tracks, but predictions must be submitted separately on the corresponding Codabench competition page using that track's test tracklets. Participants are required to submit a <code><b>.zip</b></code> file containing a single <code><b>.txt</b></code> file where each line contains the prediction for one test tracklet using the following format (detailed instructions will be posted on Codabench for the <span data-track="multi" data-tab="pages-tab">Multi-Frame Track</span> and <span data-track="single" data-tab="pages-tab">Single-Frame Track</span>):
-										<pre class="mt-2 p-3 bg-gray-100 rounded text-sm overflow-x-auto"><code>tracklet_00001,ABC1234,0.9876
+										<pre class="mt-2 p-3 bg-gray-100 rounded text-sm max-w-full overflow-x-auto"><code>tracklet_00001,ABC1234,0.9876
 tracklet_00002,DEF5678,0.6789
 tracklet_00003,GHI9012,0.4521
 ...</code></pre>
 <p class="text-xs text-gray-500 mt-1">
-											Each line consists of: <code>tracklet_id,plate_text,confidence</code>.
+											Each line consists of: <code class="break-all">tracklet_id,plate_text,confidence</code>.
 										</p>
 <ul class="list-disc ml-5 mt-2 text-gray-600">
 <li>Confidence values must be in the range&nbsp;[0,&nbsp;1].</li>
