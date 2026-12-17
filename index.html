@@ -9,16 +9,6 @@
 <meta content="0" http-equiv="Expires"/>
 <title>ICDAR 2027 LRLPR Competition</title>
 <link rel="icon" type="image/x-icon" href="figures/icdar.ico">
-<script>
-  // Set each numeric competition ID when its registration opens.
-  // Enable the dataset form separately when it is ready.
-  const registration = {
-    single: "",
-    multi: "",
-    formOpen: false,
-    formURL: "https://forms.gle/RMpDJeTSqgzd5AYh7"
-  };
-</script>
 <!-- Load Tailwind CSS -->
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
@@ -175,13 +165,8 @@
 				<p class="mt-3 text-sm text-gray-500 max-w-3xl mx-auto">
 					This is the second edition of the LRLPR competition, following the inaugural edition held at ICPR 2026.
 				</p>
-<div class="mt-6 mx-auto max-w-3xl rounded-xl bg-purple-50 px-4 py-5">
-<p class="font-bold text-lg text-dark-blue" id="registration-status">Codabench registration opens on December 17, 2026</p>
-<p class="mt-1 text-gray-700 text-sm">Choose the Single-Frame Track, the Multi-Frame Track, or both.<br>Training data will be released on December&nbsp;22,&nbsp;2026.</p>
-<div class="mt-4 flex flex-wrap justify-center gap-3" id="track-links">
-<a class="rounded-lg bg-dark-blue px-5 py-2 text-white font-semibold hover:underline" href="#get-started">How to participate</a>
-<a class="rounded-lg border border-dark-blue px-5 py-2 text-dark-blue font-semibold hover:underline" href="#schedule">View schedule</a>
-</div>
+<div class="mt-6 flex flex-wrap justify-center gap-3">
+<a class="inline-flex max-w-full items-center justify-center text-center px-6 py-3 border border-dark-blue text-base font-medium rounded-lg shadow-lg text-dark-blue bg-white hover:bg-rose-500 hover:text-white focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-dark-blue transition duration-300" href="https://www.codabench.org/competitions/18973/#/participate-tab" rel="noopener noreferrer" target="_blank">Follow the Competition on Codabench</a>
 </div>
 </div>
 </header>
@@ -293,7 +278,7 @@ Each row represents a complete training tracklet, consisting of five consecutive
 <path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
 </svg>
 <div class="min-w-0 flex-1 break-words">
-<span class="font-semibold" id="submission-format">Submission Format:</span> The same submission format is used for both competition tracks, but predictions must be submitted separately on the corresponding Codabench competition page using that track's test tracklets. Participants are required to submit a <code><b>.zip</b></code> file containing a single <code><b>.txt</b></code> file where each line contains the prediction for one test tracklet using the following format (detailed instructions will be posted on Codabench for the <span data-track="multi" data-tab="pages-tab">Multi-Frame Track</span> and <span data-track="single" data-tab="pages-tab">Single-Frame Track</span>):
+<span class="font-semibold" id="submission-format">Submission Format:</span> Both tracks use the same format. Submit a separate ZIP file for each track and select the corresponding phase on <a class="text-cyan font-semibold hover:underline" href="https://www.codabench.org/competitions/18973/" target="_blank" rel="noopener noreferrer">Codabench</a>. See the <a class="text-cyan font-semibold hover:underline" href="https://www.codabench.org/competitions/18973/#/pages-tab" target="_blank" rel="noopener noreferrer">Submission Guidelines</a> for details. Each <code><b>.zip</b></code> archive must contain a single <code><b>.txt</b></code> file with one prediction per test tracklet in the following format:
 										<pre class="mt-2 p-3 bg-gray-100 rounded text-sm max-w-full overflow-x-auto"><code>tracklet_00001,ABC1234,0.9876
 tracklet_00002,DEF5678,0.6789
 tracklet_00003,GHI9012,0.4521
@@ -333,6 +318,7 @@ tracklet_00003,GHI9012,0.4521
 <!-- Schedule Section -->
 <section class="mb-16" id="schedule">
 <h2 class="section-title text-3xl font-bold text-dark-blue mb-6">Competition Schedule</h2>
+<p class="text-sm text-gray-700 mb-5">All dates and deadlines are in <b>Coordinated Universal Time (UTC)</b>.</p>
 <div class="grid md:grid-cols-3 gap-6">
 <div class="p-6 border-l-4 border-cyan rounded-lg bg-gray-50 hover-effect">
 <p class="font-medium text-black"><b>Dec 13, 2026</b></p>
@@ -342,7 +328,7 @@ tracklet_00003,GHI9012,0.4521
 <div class="p-6 border-l-4 border-cyan rounded-lg bg-gray-50 hover-effect">
 <p class="font-medium text-black"><b>Dec 17, 2026</b></p>
 <p class="text-xl font-semibold text-dark-blue">Registration Opens</p>
-<p class="text-xs text-gray-500">Participants can register for either or both competition tracks</p>
+<p class="text-xs text-gray-500">Participants can register for the competition</p>
 </div>
 <div class="p-6 border-l-4 border-cyan rounded-lg bg-gray-50 hover-effect">
 <p class="font-medium text-black"><b>Dec 22, 2026</b></p>
@@ -397,17 +383,17 @@ tracklet_00003,GHI9012,0.4521
 <span class="font-semibold">Read the rules:</span> please review the <a class="text-cyan font-semibold hover:underline" href="#rules-title">Rules</a> section below to ensure your participation and submissions comply with all requirements;
 							</li>
 <li>
-<span class="font-semibold">Register on Codabench.</span> <span data-registration-note>Registration opens on December 17, 2026. Links for both tracks will appear here.</span> Register separately for each track you wish to enter (<span data-track="single">Single-Frame Track</span> or <span data-track="multi">Multi-Frame Track</span>).
+Register on <a class="text-cyan font-semibold hover:underline" href="https://www.codabench.org/competitions/18973/#/participate-tab" target="_blank" rel="noopener noreferrer">Codabench</a>. A single registration covers both tracks. You may participate in either track or both;
 </li>
 <li>
-<span class="font-semibold">Request training data by March 1, 2027.</span> Download and sign the <a href="./license-agreement.pdf" class="text-cyan font-semibold hover:underline" target="_blank">license agreement</a>. <span id="request-form">The dataset request form will be linked here soon.</span> Use a Gmail account to submit the signed agreement and enter your <b>institutional email address</b> in the designated field. Access is restricted to <b>non-commercial use</b> by members of educational or research institutions. Starting December 22, 2026, eligible participants who have submitted the form and registered for at least one track will receive a download link by email. Check your spam folder if it has not arrived after a few days.
+<span class="font-semibold">Request training data by March 1, 2027.</span> Download and sign the <a href="./license-agreement.pdf" class="text-cyan font-semibold hover:underline" target="_blank">license agreement</a>. <span id="request-form">Complete the <a href="https://forms.gle/iqdvcRnoBHquoTeh9" class="text-cyan font-semibold hover:underline" target="_blank" rel="noopener noreferrer">ICDAR27-LRLPR Dataset Request Form</a>.</span> Use a Gmail account to submit the signed agreement and enter your <b>institutional email address</b> in the designated field. Access is restricted to <b>non-commercial use</b> by members of educational or research institutions. Starting December 22, 2026, eligible participants who have submitted the form and registered on Codabench will receive a download link by email. Check your spam folder if it has not arrived after a few days;
 </li>
 <li>
 <span class="font-semibold">Develop your method:</span> participants may compete in either or both competition tracks. High-resolution images are available only in the training set, so participants may explore image enhancement techniques;
 							</li>
 <li>
 <span class="font-semibold">Submit your predictions:</span>
-								run your model locally on the public or blind test set of the corresponding competition track and generate a <code><b>.txt</b></code> file (e.g., <code>predictions.txt</code>) that strictly follows the required <a class="text-cyan font-semibold hover:underline" href="#submission-format">format</a>. Compress this file into a <code><b>.zip</b></code> archive (e.g., <code>submission.zip</code>) and upload it through the <b>My Submissions</b> tab on the corresponding Codabench competition page (<span data-track="multi" data-tab="participate-tab">Multi-Frame Track</span> and <span data-track="single" data-tab="participate-tab">Single-Frame Track</span>). Before submitting, please carefully review the Submission Guidelines tab for that track.
+								run your model locally on the public or blind test set of the corresponding competition track and generate a <code><b>.txt</b></code> file (e.g., <code>predictions.txt</code>) that strictly follows the required <a class="text-cyan font-semibold hover:underline" href="#submission-format">format</a>. Compress this file into a <code><b>.zip</b></code> archive (e.g., <code>submission.zip</code>) and upload it through the <b>My Submissions</b> tab on <a class="text-cyan font-semibold hover:underline" href="https://www.codabench.org/competitions/18973/#/participate-tab" target="_blank" rel="noopener noreferrer">Codabench</a>. Select the correct track and phase (Development or Blind) for each upload. Review the <a class="text-cyan font-semibold hover:underline" href="https://www.codabench.org/competitions/18973/#/pages-tab" target="_blank" rel="noopener noreferrer">Submission Guidelines</a> before submitting.
 							</li>
 </ol>
 </div>
@@ -543,7 +529,7 @@ Values outside this range will be clipped to the nearest boundary&nbsp;(0&nbsp;o
 							Competition Platform
 						</h4>
 <ul class="list-disc ml-5 mt-2 text-gray-700">
-<li class="mb-1">Codabench will host separate leaderboards for the <span data-track="multi" data-tab="results-tab">Multi-Frame Track</span> and <span data-track="single" data-tab="results-tab">Single-Frame Track</span>;</li>
+<li class="mb-1">The competition is hosted on <a class="text-cyan font-semibold hover:underline" href="https://www.codabench.org/competitions/18973/#/results-tab" target="_blank" rel="noopener noreferrer">Codabench</a>;</li>
 <li class="mb-1">
 								For details on the required submission file, please see <a class="text-cyan font-semibold hover:underline" href="#submission-format"> Submission Format</a>;
 							</li>
@@ -551,18 +537,21 @@ Values outside this range will be clipped to the nearest boundary&nbsp;(0&nbsp;o
 								For the <b>public test set</b>, teams are subject to the following submission limits:
 <ul class="list-disc ml-5 text-gray-700">
 <li>5 submissions per day;</li>
-<li>25 total submissions.</li>
+<li>30 total submissions.</li>
 </ul>
 </li>
 <li class="mt-1">
 								For the <b>blind test set</b>, teams are subject to the following submission limits:
 								<ul class="list-disc ml-5 text-gray-700">
-<li>3 submissions per day;</li>
-<li>3 total submissions.</li>
+<li>5 submissions per day;</li>
+<li>5 total submissions.</li>
 </ul>
 </li>
 <li class="mt-1">
-	Submission limits apply independently to each competition track (Single-Frame and Multi-Frame).
+	Submission limits apply independently to each competition track (Single-Frame and Multi-Frame);
+</li>
+<li class="mt-1">
+	Submission limits have been set to account for occasional platform-related issues that may consume submission attempts. Teams are therefore encouraged to use their submissions strategically.
 </li>
 </ul>
 <p class="text-gray-700 mt-2">
@@ -570,6 +559,7 @@ Values outside this range will be clipped to the nearest boundary&nbsp;(0&nbsp;o
 </p>
 <ul class="list-disc ml-10 text-gray-700">
 <li class="mb-1 mt-1">Rankings are based on the submission with the <b>highest score</b> (not necessarily the most recent one);</li>
+<li class="mb-1">The <b>leaderboard will be disabled during the blind test phase</b>;</li>
 <li class="mb-1">Final results are computed using the ground-truth annotations frozen on the last day of the blind test phase. Although occasional annotation inaccuracies may exist, isolated cases will not materially affect the official results reported by the competition.</li>
 </ul>
 <p class="text-sm text-gray-700 mt-4">
@@ -598,6 +588,7 @@ Values outside this range will be clipped to the nearest boundary&nbsp;(0&nbsp;o
         </li>
     </ul>
 </div>
+</div>
 </section>
 <!-- FAQ Section -->
 <section class="mb-16" id="faq">
@@ -609,11 +600,11 @@ Values outside this range will be clipped to the nearest boundary&nbsp;(0&nbsp;o
 </div>
 <div class="border-l-4 border-cyan pl-4">
 <p class="font-semibold text-dark-blue">Q: We would like to participate. What do we need to do?</p>
-<p class="text-sm text-gray-700 mt-2">A: <span data-registration-note>Registration opens on December 17, 2026.</span> Register on Codabench for each track you wish to enter and submit the signed license agreement through the dataset request form. Have your contact details, institutional affiliation, team members’ names and Codabench username ready. See <a href="#get-started" class="text-cyan font-semibold hover:underline">Get Started</a> for links and instructions.</p>
+<p class="text-sm text-gray-700 mt-2">A: Register on <a class="text-cyan font-semibold hover:underline" href="https://www.codabench.org/competitions/18973/#/participate-tab" target="_blank" rel="noopener noreferrer">Codabench</a> once for one or both tracks and submit the signed license agreement through the <a href="https://forms.gle/iqdvcRnoBHquoTeh9" class="text-cyan font-semibold hover:underline" target="_blank" rel="noopener noreferrer">ICDAR27-LRLPR Dataset Request Form</a>. Have your contact details, institutional affiliation, team members’ names and Codabench username ready. See <a href="#get-started" class="text-cyan font-semibold hover:underline">Get Started</a> for links and instructions.</p>
 </div>
 <div class="border-l-4 border-cyan pl-4">
 <p class="font-semibold text-dark-blue">Q: What are the requirements to download the dataset?</p>
-<p class="text-sm text-gray-700 mt-2">A: Dataset access is granted after submitting the <a href="./license-agreement.pdf" class="text-cyan font-semibold hover:underline" target="_blank">license agreement</a> as described in the <a href="#request-form" class="text-cyan font-semibold hover:underline">dataset request form section</a> <b>and</b> registering on Codabench for at least one competition track (<span data-track="multi" data-tab="participate-tab">Multi-Frame Track</span> or <span data-track="single" data-tab="participate-tab">Single-Frame Track</span>). Registration must use an <b>institutional email address from an educational or research organization</b>, such as domains ending in .edu, .ac or similar.</p>
+<p class="text-sm text-gray-700 mt-2">A: Dataset access is granted after submitting the <a href="./license-agreement.pdf" class="text-cyan font-semibold hover:underline" target="_blank">license agreement</a> through the <a href="https://forms.gle/iqdvcRnoBHquoTeh9" class="text-cyan font-semibold hover:underline" target="_blank" rel="noopener noreferrer">ICDAR27-LRLPR Dataset Request Form</a> <b>and</b> registering on <a class="text-cyan font-semibold hover:underline" href="https://www.codabench.org/competitions/18973/#/participate-tab" target="_blank" rel="noopener noreferrer">Codabench</a>. Use an <b>institutional email address</b> issued by your educational or research institution (e.g., an address with a .edu, .ac, or equivalent institutional domain).</p>
 </div>
 <div class="border-l-4 border-cyan pl-4">
 <p class="font-semibold text-dark-blue">Q: How will the submissions be evaluated?</p>
@@ -720,40 +711,6 @@ Values outside this range will be clipped to the nearest boundary&nbsp;(0&nbsp;o
 <p class="mt-2">Contact: <a href="mailto:icdar27lrlpr@gmail.com" class="text-cyan font-semibold hover:underline">icdar27lrlpr@gmail.com</a></p>
 </div>
 </footer>
-<script>
-(() => {
-  const links = document.getElementById("track-links");
-  const active = ["single", "multi"].filter(key => /^\d+$/.test(registration[key]));
-  function externalLink(url, label, button = false) {
-    const a = document.createElement("a");
-    a.href = url;
-    a.textContent = label;
-    a.target = "_blank";
-    a.rel = "noopener noreferrer";
-    a.className = button ? "rounded-lg bg-dark-blue px-5 py-2 text-white font-semibold hover:underline" : "text-cyan font-semibold hover:underline";
-    return a;
-  }
-  if (active.length) {
-    const status = active.length === 2 ? "Codabench registration is open" :
-      "Registration is open for the " + (active[0] === "single" ? "Single" : "Multi") + "-Frame Track only";
-    document.getElementById("registration-status").textContent = status;
-    document.querySelectorAll("[data-registration-note]").forEach(el => el.textContent = status + ".");
-    links.replaceChildren();
-    for (const key of active) {
-      const base = "https://www.codabench.org/competitions/" + registration[key] + "/#/";
-      const label = key === "single" ? "Single-Frame Track" : "Multi-Frame Track";
-      links.append(externalLink(base + "participate-tab", label + " on Codabench", true));
-      document.querySelectorAll('[data-track="' + key + '"]').forEach(el => {
-        el.replaceWith(externalLink(base + (el.dataset.tab || "participate-tab"), el.textContent));
-      });
-    }
-  }
-  if (registration.formOpen) {
-    document.getElementById("request-form").replaceChildren(
-      externalLink(registration.formURL, "Complete the ICDAR27-LRLPR Dataset Request Form"), ".");
-  }
-})();
-</script>
 <!-- Highlight and smooth scroll script -->
 <script>
 			function flashHighlight(id) {
